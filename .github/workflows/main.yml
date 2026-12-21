@@ -28,6 +28,9 @@ jobs:
       - name: Add stock categories
         run: python scripts/add_categories.py
 
+      - name: Add offline customer and supplier accounts
+        run: python scripts/add_ledger.py
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
