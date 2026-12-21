@@ -11,7 +11,7 @@ class LedgerDb(ctx: Context) : SQLiteOpenHelper(ctx, "umit_stock.db", null, 3) {
 }
 """
 if "data class LedgerEntry" not in s: s=s.replace("class MainActivity :",ledger+"\nclass MainActivity :",1)
-needle='    val db= remember { StockDb(ctx) }'
+needle='var chosenPhoto by remember'
 insert='''
     val ledgerDb=remember { LedgerDb(ctx) }
     var ledgerRows by remember { mutableStateOf(ledgerDb.all()) }
@@ -22,8 +22,8 @@ insert='''
     var ledgerPayment by remember { mutableStateOf(false) }
     fun refreshLedger(){ ledgerRows=ledgerDb.all() }
 '''
-if "val ledgerDb=remember" not in s: s=s.replace(needle,needle+"\n"+insert,1)
-needle2='        item { Text("Stok listesi",style=MaterialTheme.typography.titleLarge) }'
+if "val ledgerDb=remember" not in s: s=s.replace(needle,insert+needle,1)
+needle2='        item { Text("Bölümler",style=MaterialTheme.typography.titleLarge) }'
 ui=r'''
         item { Divider(); Text("Cari hesaplar",style=MaterialTheme.typography.titleLarge) }
         item { Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) { FilterChip(selected=ledgerKind=="Müşteri",onClick={ledgerKind="Müşteri"},label={Text("Müşteriler")}); FilterChip(selected=ledgerKind=="Tedarikçi",onClick={ledgerKind="Tedarikçi"},label={Text("Tedarikçiler")}) } }
