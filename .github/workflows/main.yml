@@ -44,6 +44,12 @@ jobs:
           }
           EOF
 
+      - name: Inspect Compose source and dependencies
+        run: |
+          echo "===== MainActivity.kt ====="
+          find project -name MainActivity.kt -print -exec sed -n '1,100p' {} \\;
+          echo "===== app/build.gradle.kts dependencies ====="
+          find project -path '*/app/build.gradle.kts' -print -exec sed -n '/dependencies[[:space:]]*{/,/^}/p' {} \\;
       - name: Build APK
         run: |
           PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
