@@ -1,4 +1,3 @@
-
 name: Android APK Build
 
 on:
@@ -31,6 +30,16 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: Align Java and Kotlin JVM targets
+        run: |
+          APP_GRADLE="$(find project -path '*/app/build.gradle.kts' -print -quit)"
+          if [ -z "$APP_GRADLE" ]; then
+            echo "app/build.gradle.kts not found"
+            exit 1
+          fi
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' "$APP_GRADLE"
+          echo "Updated Java compile target to 17 in $APP_GRADLE"
 
       - name: Build APK
         run: |
