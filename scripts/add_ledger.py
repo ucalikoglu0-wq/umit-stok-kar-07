@@ -23,7 +23,7 @@ insert='''
     fun refreshLedger(){ ledgerRows=ledgerDb.all() }
 '''
 if "val ledgerDb=remember" not in s: s=s.replace(needle,insert+needle,1)
-needle2='        item { Text("Bölümler",style=MaterialTheme.typography.titleLarge) }'
+needle2='        items(rows.filter { selectedCategory=="Tümü" || it.category==selectedCategory },key={it.id}) { p ->'
 ui=r'''
         item { Divider(); Text("Cari hesaplar",style=MaterialTheme.typography.titleLarge) }
         item { Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) { FilterChip(selected=ledgerKind=="Müşteri",onClick={ledgerKind="Müşteri"},label={Text("Müşteriler")}); FilterChip(selected=ledgerKind=="Tedarikçi",onClick={ledgerKind="Tedarikçi"},label={Text("Tedarikçiler")}) } }
