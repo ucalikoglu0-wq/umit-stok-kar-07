@@ -25,12 +25,8 @@ jobs:
           mkdir project
           unzip -q UmitStokKar-Yerel-USB-Yedekleme.zip -d project
           find project -name settings.gradle.kts
-
-      - name: Export source for editing
-        uses: actions/upload-artifact@v4
-        with:
-          name: Umit-Stok-Kar-Source
-          path: project/UmitStokKar/app/src/main/java/com/umit/stokkar/MainActivity.kt
+      - name: Add stock categories
+        run: python scripts/add_categories.py
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
