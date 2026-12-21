@@ -3,7 +3,7 @@ p = Path("project/UmitStokKar/app/src/main/java/com/umit/stokkar/MainActivity.kt
 s = p.read_text()
 ledger = r"""
 data class LedgerEntry(val id: Long, val party: String, val kind: String, val note: String, val amount: Double, val payment: Boolean)
-class LedgerDb(ctx: Context) : SQLiteOpenHelper(ctx, "umit_stock.db", null, 3) {
+class LedgerDb(ctx: Context) : SQLiteOpenHelper(ctx, "umit_ledger.db", null, 1) {
  override fun onCreate(db: SQLiteDatabase) { db.execSQL("CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY AUTOINCREMENT, party TEXT NOT NULL, kind TEXT NOT NULL, note TEXT NOT NULL, amount REAL NOT NULL, payment INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)") }
  override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) { if(oldVersion<3) db.execSQL("CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY AUTOINCREMENT, party TEXT NOT NULL, kind TEXT NOT NULL, note TEXT NOT NULL, amount REAL NOT NULL, payment INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)") }
  fun all(): List<LedgerEntry> { val out=mutableListOf<LedgerEntry>(); readableDatabase.rawQuery("SELECT id,party,kind,note,amount,payment FROM ledger ORDER BY id DESC",null).use { c -> while(c.moveToNext()) out+=LedgerEntry(c.getLong(0),c.getString(1),c.getString(2),c.getString(3),c.getDouble(4),c.getInt(5)==1) }; return out }
