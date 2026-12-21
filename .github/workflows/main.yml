@@ -51,6 +51,26 @@ jobs:
           echo "===== app/build.gradle.kts ====="
           cat project/UmitStokKar/app/build.gradle.kts
 
+      - name: Fix missing Compose setContent import
+        run: |
+          FILE=project/UmitStokKar/app/src/main/java/com/umit/stokkar/MainActivity.kt
+          grep -q '^import androidx.activity.compose.setContent        run: |
+          PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
+          cd "$PROJECT_DIR"
+          if [ -f gradlew ]; then
+            chmod +x gradlew
+            ./gradlew -I "$GITHUB_WORKSPACE/jvm17.init.gradle" assembleDebug
+          else
+            gradle -I "$GITHUB_WORKSPACE/jvm17.init.gradle" assembleDebug
+          fi
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Umit-Stok-Kar-APK
+          path: project/**/build/outputs/apk/debug/*.apk
+ "$FILE" || sed -i '/^import androidx.activity.ComponentActivity$/a import androidx.activity.compose.setContent' "$FILE"
+
       - name: Build APK
         run: |
           PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
