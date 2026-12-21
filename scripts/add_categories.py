@@ -1,5 +1,5 @@
 from pathlib import Path
-p=Path("UmitStokKar/app/src/main/java/com/umit/stokkar/MainActivity.kt")
+p=Path("project/UmitStokKar/app/src/main/java/com/umit/stokkar/MainActivity.kt")
 s=p.read_text()
 s=s.replace('import androidx.compose.foundation.lazy.LazyColumn\n', 'import androidx.compose.foundation.lazy.LazyColumn\nimport androidx.compose.foundation.lazy.LazyRow\n')
 s=s.replace('data class StockItem(val id: Long, val name: String, val quantity: Int, val buy: Double, val sell: Double, val photo: String?)', 'data class StockItem(val id: Long, val name: String, val quantity: Int, val buy: Double, val sell: Double, val photo: String?, val category: String = "Genel")')
