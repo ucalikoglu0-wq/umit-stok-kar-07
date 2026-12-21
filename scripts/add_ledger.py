@@ -23,7 +23,7 @@ insert='''
     fun refreshLedger(){ ledgerRows=ledgerDb.all() }
 '''
 if "val ledgerDb=remember" not in s: s=s.replace(needle,insert+needle,1)
-needle2='        items(rows.filter { selectedCategory=="Tümü" || it.category==selectedCategory },key={it.id}) { p ->'
+needle2='        item { Text(if(editId==null) "Yeni ürün ekle" else "Ürünü düzenle",style=MaterialTheme.typography.titleLarge) }'
 ui=r'''
         item { Divider(); Text("Cari hesaplar",style=MaterialTheme.typography.titleLarge) }
         item { Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) { FilterChip(selected=ledgerKind=="Müşteri",onClick={ledgerKind="Müşteri"},label={Text("Müşteriler")}); FilterChip(selected=ledgerKind=="Tedarikçi",onClick={ledgerKind="Tedarikçi"},label={Text("Tedarikçiler")}) } }
@@ -37,6 +37,6 @@ ui=r'''
         item { Text("Tedarikçi bakiyeleri",style=MaterialTheme.typography.titleMedium) }
         item { val suppliers=ledgerRows.filter{it.kind=="Tedarikçi"}.groupBy{it.party}; Column(verticalArrangement=Arrangement.spacedBy(6.dp)) { if(suppliers.isEmpty()) Text("Henüz tedarikçi kaydı yok."); suppliers.forEach { (party,entries) -> val balance=entries.sumOf{if(it.payment) -it.amount else it.amount}; ElevatedCard { Column(Modifier.fillMaxWidth().padding(10.dp)) { Text(party,style=MaterialTheme.typography.titleMedium); Text("Tedarikçiye borcun: ₺%.2f".format(balance)); entries.forEach { e -> Text("\${if(e.payment) "Ödeme" else "Borç"} · \${e.note.ifBlank { "İşlem" }} · ₺%.2f".format(e.amount),style=MaterialTheme.typography.bodySmall) } } } } } }
 '''
-if 'item { Text("Cari hesaplar"' not in s: s=s.replace(needle2,ui+"\n"+needle2,1)
-if "data class LedgerEntry" not in s or 'item { Text("Cari hesaplar"' not in s: raise SystemExit("Cari hesap patch failed")
+if "Cari hesaplar" not in s: s=s.replace(needle2,ui+"\\n"+needle2,1)
+if "data class LedgerEntry" not in s or "Cari hesaplar" not in s: raise SystemExit("Cari hesap patch failed")
 p.write_text(s)
